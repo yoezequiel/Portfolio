@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import ProjectGallery from '../../components/ProjectGallery';
 import { ExternalLink, Github, Calendar, Tag, Zap, ChevronRight } from 'lucide-react';
 import { ICON_MAP } from '../../components/Projects';
+import { SITE, person, PERSON_ID, graph } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -24,9 +25,27 @@ const { Content } = await render(project);
 const { title, description, image, technologies, year, status, demoUrl, codeUrl, gradient, icon, gallery, type, imageType } = project.data;
 const isApp = (imageType ?? type) === 'app';
 const Icon = (icon && ICON_MAP[icon as keyof typeof ICON_MAP]) || Zap;
+
+const url = `${SITE}/projects/${project.id}`;
+// Sin JSON-LD en proyectos que nombran a CROBF.
+const jsonLd = /crobf/i.test(title) ? undefined : graph(
+  {
+    '@type': 'CreativeWork',
+    '@id': `${url}#project`,
+    url,
+    name: title,
+    description,
+    image: new URL(image, SITE).href,
+    keywords: technologies.join(', '),
+    inLanguage: 'es',
+    contributor: { '@id': PERSON_ID },
+    ...(demoUrl && { sameAs: demoUrl }),
+  },
+  person
+);
 ---
 
-<Layout title={`${title} | Proyecto`}>
+<Layout title={`${title} | Proyecto`} jsonLd={jsonLd}>
   <Header client:load />
   
   <main class="min-h-screen bg-gray-900 text-gray-100 relative overflow-hidden">

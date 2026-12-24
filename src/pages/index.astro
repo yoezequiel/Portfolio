@@ -10,14 +10,21 @@ import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import { getCollection } from 'astro:content';
 import { ArrowRight } from 'lucide-react';
+import { SITE, PERSON_ID, person, graph } from '../lib/schema';
 
 const allProjects = (await getCollection('projects')).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
 );
 const featuredProjects = allProjects.slice(0, 6);
+
+const jsonLd = graph(
+  { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Portfolio de Ezequiel Casiano', inLanguage: 'es', publisher: { '@id': PERSON_ID } },
+  { '@type': 'ProfilePage', '@id': `${SITE}/#page`, url: `${SITE}/`, inLanguage: 'es', mainEntity: { '@id': PERSON_ID } },
+  person
+);
 ---
 
-<Layout title="Mi Portfolio | Casiano Ezequiel">
+<Layout title="Mi Portfolio | Casiano Ezequiel" jsonLd={jsonLd}>
   <Header client:load />
   <main>
     <Hero client:load />
