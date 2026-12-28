@@ -18,36 +18,6 @@ const Experience = () => {
       color: 'from-blue-400 to-blue-600'
     },
     {
-      title: 'Fundador y Director',
-      company: 'CROBF - Colectivo Tecnológico',
-      period: '2023 - Presente',
-      type: 'leadership',
-      description: 'Fundación y dirección del colectivo tecnológico. Liderazgo en la evolución organizacional hacia una estructura jerárquica profesional con contratos que regulan propiedad intelectual y confidencialidad.',
-      achievements: [
-        'Implementación de correos institucionales (@crobf.tech)',
-        'Desarrollo de estructura contractual profesional',
-        'Transición hacia figura legal (SAS)',
-        'Gestión de propiedad intelectual y régimen disciplinario'
-      ],
-      icon: Building,
-      color: 'from-purple-400 to-purple-600'
-    },
-    {
-      title: 'Líder de Proyecto HexaDevs',
-      company: 'CROBF - Proyecto Interno',
-      period: '2024 - Presente',
-      type: 'product',
-      description: 'Liderazgo del proyecto HexaDevs dentro de CROBF. Diseño e implementación de modelo económico profesional para productos educativos con pricing estratégico basado en nivel y tipo de curso.',
-      achievements: [
-        'Desarrollo de modelo económico escalable',
-        'Implementación de sistema de pricing dinámico',
-        'Creación de contenido educativo de alto nivel',
-        'Gestión de plataforma de aprendizaje online'
-      ],
-      icon: Users,
-      color: 'from-green-400 to-green-600'
-    },
-    {
       title: 'Especialista en Ciberseguridad',
       company: 'Consultoría y Formación',
       period: '2024 - Presente',

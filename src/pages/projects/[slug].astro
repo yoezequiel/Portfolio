@@ -27,8 +27,7 @@ const isApp = (imageType ?? type) === 'app';
 const Icon = (icon && ICON_MAP[icon as keyof typeof ICON_MAP]) || Zap;
 
 const url = `${SITE}/projects/${project.id}`;
-// Sin JSON-LD en proyectos que nombran a CROBF.
-const jsonLd = /crobf/i.test(title) ? undefined : graph(
+const jsonLd = graph(
   {
     '@type': 'CreativeWork',
     '@id': `${url}#project`,

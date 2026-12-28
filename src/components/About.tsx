@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code, Briefcase, GraduationCap, Users, Shield, Database, Cloud, Zap } from 'lucide-react';
+import { Code, Briefcase, GraduationCap, Shield, Database, Cloud, Zap } from 'lucide-react';
 
 const About = () => {
   return (
@@ -23,30 +23,9 @@ const About = () => {
                   mis habilidades de forma autodidacta y participando activamente en iniciativas de innovación tecnológica.
                 </p>
                 <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-                  Como autodidacta, lidero el desarrollo de sistemas escalables y la estructuración organizativa en entornos colaborativos, 
-                  con una comunicación clara y formal orientada a la toma de decisiones ejecutivas.
+                  Como autodidacta, desarrollo sistemas escalables de punta a punta, 
+                  con una comunicación clara y directa.
                 </p>
-              </div>
-              
-              <div className="bg-gray-800 p-4 sm:p-6 rounded-xl border border-gray-700">
-                <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Iniciativas de Liderazgo</h3>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-base sm:text-lg font-semibold text-blue-400 mb-2">CROBF - Fundador y Director</h4>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      Fundador y director del colectivo tecnológico. Impulsor de la evolución hacia una 
-                      estructura organizacional jerárquica con contratos profesionales que regulan propiedad 
-                      intelectual, confidencialidad y régimen disciplinario.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="text-base sm:text-lg font-semibold text-purple-400 mb-2">HexaDevs - Proyecto CROBF</h4>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      Proyecto interno de CROBF enfocado en el diseño de un modelo económico profesional para 
-                      productos de contenido educativo en español, incorporando variables como nivel y tipo de curso en el pricing estratégico.
-                    </p>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -112,7 +91,7 @@ const About = () => {
           {/* Professional Approach Section */}
           <div className="mt-8 sm:mt-12 bg-gradient-to-r from-blue-900/20 to-purple-900/20 p-6 sm:p-8 rounded-xl border border-gray-700">
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 text-center">Enfoque Profesional</h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 gap-6">
               <div className="text-center">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                   <Briefcase className="h-6 w-6 sm:h-8 sm:w-8 text-blue-400" />
@@ -121,13 +100,6 @@ const About = () => {
                 <p className="text-gray-300 text-xs sm:text-sm">Constante actualización tecnológica y dominio autónomo de nuevas herramientas.</p>
               </div>
               <div className="text-center">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
-                  <Users className="h-6 w-6 sm:h-8 sm:w-8 text-purple-400" />
-                </div>
-                <h4 className="text-base sm:text-lg font-semibold text-white mb-2">Liderazgo Empresarial</h4>
-                <p className="text-gray-300 text-xs sm:text-sm">Fundación y dirección de CROBF con visión estratégica y enfoque en escalabilidad.</p>
-              </div>
-              <div className="text-center sm:col-span-2 lg:col-span-1">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                   <GraduationCap className="h-6 w-6 sm:h-8 sm:w-8 text-green-400" />
                 </div>
