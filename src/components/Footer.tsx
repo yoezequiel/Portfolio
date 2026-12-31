@@ -15,7 +15,7 @@ const Footer = () => {
 
                     <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 text-gray-400 text-sm sm:text-base">
                         <div className="flex items-center space-x-2">
-                            <span>© 2025</span>
+                            <span>© 2027</span>
                         </div>
                         <div className="flex items-center space-x-1">
                             <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-blue-400" />
