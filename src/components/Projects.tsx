@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Calendar, Tag, Zap, Database, Cloud, Store, Terminal, Bot, Shield, Package, HeartPulse, CalendarCheck, Server } from 'lucide-react';
+import { ExternalLink, Github, Calendar, Tag, Zap, Database, Cloud, Store, Terminal, Bot, Shield, Package, HeartPulse, CalendarCheck, Server, Bike } from 'lucide-react';
 
 interface ProjectData {
   id: string;
@@ -19,6 +19,7 @@ interface ProjectData {
 
 export const ICON_MAP = {
   Database,
+  Bike,
   Cloud,
   Store,
   Zap,

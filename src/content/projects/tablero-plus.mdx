@@ -1,0 +1,64 @@
+---
+title: "Tablero+"
+description: "App Android que reemplaza a la oficial de la TVS Apache RTR 200 4V: ingeniería inversa de su protocolo Bluetooth LE para llevar llamadas, mensajes y Google Maps al tablero de la moto."
+image: "/TableroPlus/inicio.png"
+technologies:
+    [
+        "Kotlin",
+        "Jetpack Compose",
+        "Bluetooth LE",
+        "Coroutines y Flow",
+        "MVVM",
+        "Python",
+        "GitHub Actions",
+    ]
+year: "2026"
+status: "Lanzado"
+codeUrl: "https://github.com/yoezequiel/tablero-plus"
+gradient: "from-red-600 to-zinc-800"
+icon: "Bike"
+order: 3
+gallery:
+    [
+        "/TableroPlus/inicio.png",
+        "/TableroPlus/tablero.png",
+        "/TableroPlus/mensajes.png",
+        "/TableroPlus/registro.png",
+    ]
+type: "app"
+---
+
+## Overview
+
+**Tablero+** es una app Android que reemplaza a la app oficial de la **TVS Apache RTR 200 4V SmartXonnect**. El tablero digital de la moto se conecta al teléfono por Bluetooth, pero el fabricante no publica cómo. Por eso tuve que **descifrar el protocolo** observando el tráfico entre la moto y la app oficial, y después construí una app propia que funciona en segundo plano y guarda todo **solo en el teléfono**: no pide permiso de internet.
+
+Es un proyecto personal y no oficial, sin relación con TVS Motor Company. Lo uso todos los días en mi propia moto.
+
+## Key Features
+
+- **📞 Llamadas en el tablero**: Muestra quién llama. Con el botón **I** del manillar, una pulsación corta rechaza la llamada y dos la contestan, también las de WhatsApp.
+- **💬 Mensajes**: Lleva al tablero los avisos de WhatsApp, SMS, Telegram y otras apps.
+- **🧭 Navegación**: Toma las indicaciones de Google Maps desde su notificación y las envía al tablero: flecha, calle y distancia.
+- **🏍 Telemetría en vivo**: Velocidad, RPM, marcha, combustible, odómetro, modo de manejo y récords.
+- **⛽ Registro de nafta y viajes**: Autonomía estimada, consumo real, gasto mensual, bitácora de viajes y aviso de cambio de aceite.
+- **🔒 Privacidad**: Sin internet ni cuentas. Los datos se exportan e importan a un archivo.
+
+## Technical Challenges
+
+El mayor reto fue la **ingeniería inversa del protocolo Bluetooth LE**. Con scripts propios en Python (BlueZ y `bleak`) emparejé la moto desde el PC y analicé sus servicios GATT. Encontré un servicio con forma de puerto serie, pero los formatos que deduje de la app oficial **no mostraban nada** en el tablero: eran de otros modelos. El punto de inflexión fue capturar el tráfico real con el **registro HCI de Android** mientras usaba la app oficial. Ahí aparecieron la secuencia de arranque y que los textos terminan en `$`. Después, con prueba y error frente al tablero, descubrí detalles como que el botón **I** solo responde si el nombre de quien llama se reenvía **cada 400 ms**. Todo quedó documentado junto con los scripts.
+
+El otro gran desafío fueron las **restricciones de Android en segundo plano**. Para contestar una llamada de WhatsApp con el botón de la moto, Android 14 bloquea abrir pantallas desde segundo plano. Lo resolví con una actividad propia, invisible, que se abre gracias al permiso "Mostrar sobre otras apps" y ejecuta la acción de contestar desde ahí. Además, la conexión vive en un **foreground service** con reconexión automática y una cola de escritura adaptada al límite de 20 bytes por mensaje de la moto.
+
+## Architecture
+
+La interfaz está hecha en **Jetpack Compose** con **MVVM**. El servicio Bluetooth, el lector de notificaciones y las pantallas no se conocen entre sí: se comunican a través de un `BikeStore` que publica un estado inmutable (`StateFlow`) y eventos (`SharedFlow`). El ViewModel recibe sus dependencias, así que se prueba en la JVM sin un teléfono. El protocolo se valida con **pruebas unitarias sobre paquetes reales** capturados de la moto, y **GitHub Actions** corre las pruebas y la compilación en cada push. El APK pesa 1,2 MB gracias a R8.
+
+## Lessons Learned
+
+Aprendí que **observar al sistema real ahorra mucho más que adivinar**: una captura de tráfico resolvió en minutos lo que días de prueba a ciegas no lograron. También que, en hardware, **el ritmo de los mensajes importa tanto como su contenido**, y que probar en el dispositivo real encuentra fallos que las pruebas unitarias no ven. Tuve que trabajar con cuidado: nunca escribí en el servicio que parece ser el de actualización de firmware, para no inutilizar el módulo de la moto.
+
+## Results & Impact
+
+- **Reemplazo completo de la app oficial**: Llamadas, mensajes, navegación y telemetría funcionando en uso diario.
+- **Protocolo documentado**: El protocolo descifrado y los scripts de investigación son públicos, para que otros puedan estudiar su propia moto.
+- **Publicado en GitHub**: Releases con APK firmado que se actualizan sin perder datos, código abierto bajo licencia MIT.
